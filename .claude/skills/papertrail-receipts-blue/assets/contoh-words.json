@@ -1,0 +1,150 @@
+{
+ "duration": 8.9,
+ "text": "uang jajan 300 ribu kopi habis 200 ribu sisa 100 ribu lalu kopi naik 50 ribu coba lihat dari sisi lain sisanya turun 50%",
+ "words": [
+  {
+   "w": "uang",
+   "s": 0.2,
+   "e": 0.46,
+   "check": false
+  },
+  {
+   "w": "jajan",
+   "s": 0.5,
+   "e": 0.76,
+   "check": false
+  },
+  {
+   "w": "300",
+   "s": 0.8,
+   "e": 1.06,
+   "check": false
+  },
+  {
+   "w": "ribu",
+   "s": 1.1,
+   "e": 1.36,
+   "check": false
+  },
+  {
+   "w": "kopi",
+   "s": 1.65,
+   "e": 1.91,
+   "check": false
+  },
+  {
+   "w": "habis",
+   "s": 1.95,
+   "e": 2.21,
+   "check": false
+  },
+  {
+   "w": "200",
+   "s": 2.25,
+   "e": 2.51,
+   "check": false
+  },
+  {
+   "w": "ribu",
+   "s": 2.55,
+   "e": 2.81,
+   "check": false
+  },
+  {
+   "w": "sisa",
+   "s": 3.1,
+   "e": 3.36,
+   "check": false
+  },
+  {
+   "w": "100",
+   "s": 3.4,
+   "e": 3.66,
+   "check": false
+  },
+  {
+   "w": "ribu",
+   "s": 3.7,
+   "e": 3.96,
+   "check": false
+  },
+  {
+   "w": "lalu",
+   "s": 4.25,
+   "e": 4.51,
+   "check": false
+  },
+  {
+   "w": "kopi",
+   "s": 4.55,
+   "e": 4.81,
+   "check": false
+  },
+  {
+   "w": "naik",
+   "s": 4.85,
+   "e": 5.11,
+   "check": false
+  },
+  {
+   "w": "50",
+   "s": 5.15,
+   "e": 5.41,
+   "check": false
+  },
+  {
+   "w": "ribu",
+   "s": 5.45,
+   "e": 5.71,
+   "check": false
+  },
+  {
+   "w": "coba",
+   "s": 6.0,
+   "e": 6.26,
+   "check": false
+  },
+  {
+   "w": "lihat",
+   "s": 6.3,
+   "e": 6.56,
+   "check": false
+  },
+  {
+   "w": "dari",
+   "s": 6.6,
+   "e": 6.86,
+   "check": false
+  },
+  {
+   "w": "sisi",
+   "s": 6.9,
+   "e": 7.16,
+   "check": false
+  },
+  {
+   "w": "lain",
+   "s": 7.2,
+   "e": 7.46,
+   "check": false
+  },
+  {
+   "w": "sisanya",
+   "s": 7.75,
+   "e": 8.01,
+   "check": false
+  },
+  {
+   "w": "turun",
+   "s": 8.05,
+   "e": 8.31,
+   "check": false
+  },
+  {
+   "w": "50%",
+   "s": 8.35,
+   "e": 8.61,
+   "check": false
+  }
+ ]
+}

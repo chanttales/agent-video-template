@@ -6,6 +6,7 @@ Kumpulan skill Claude Code yang mengubah klip orang bicara menjadi short video v
 |---|---|---|
 | `loudword-kinetics-red` | tipografi raksasa, pembicara hitam-putih, krem/hitam/merah | opini, kutipan kuat, podcast |
 | `plotline-charts-green` | satu garis grafik bercerita, pembicara berwarna, hijau/merah bata | uang, saham, risiko, penjelasan |
+| `papertrail-receipts-blue` | kolase kertas, struk, stiker foto, biru ke kuning | gaji, tabungan, biaya, hitungan |
 
 ## Pakai
 
@@ -15,7 +16,7 @@ Butuh ffmpeg, Python 3, Node dengan Playwright (Chromium), dan font [Inter Displ
 bash .claude/skills/loudword-kinetics-red/scripts/setup.sh
 ```
 
-Perintah itu mengunduh model sekitar 1 GB. Kedua skill berbagi model yang sama di `~/.cache/tachverse-video`. Lalu buka repo ini di Claude Code dan minta, misalnya:
+Perintah itu mengunduh model sekitar 1 GB. Semua skill berbagi model yang sama di `~/.cache/tachverse-video`. Lalu buka repo ini di Claude Code dan minta, misalnya:
 
 > Edit klip.mp4 pakai skill loudword-kinetics-red. Jangan ubah ucapannya.
 
@@ -34,7 +35,7 @@ ffmpeg -f lavfi -i anoisesrc=a=0.0001:d=7 -f lavfi -i color=black:s=108x192:d=7 
 node $K/scripts/render.mjs kerja kerja/hening.mp4 kerja/hasil.mp4
 ```
 
-Untuk `plotline-charts-green`, tanpa three.js dan B-roll:
+Untuk `plotline-charts-green` dan `papertrail-receipts-blue`, tanpa three.js dan B-roll (ganti nama di baris pertama):
 
 ```bash
 export NODE_PATH="$(npm root -g)" K=.claude/skills/plotline-charts-green
@@ -42,7 +43,7 @@ mkdir -p kerja2
 cp $K/assets/contoh-project.json kerja2/project.json
 cp $K/assets/contoh-words.json kerja2/words.json
 cp $K/assets/tachverse-*.svg kerja2/
-ffmpeg -f lavfi -i anoisesrc=a=0.0001:d=7 -f lavfi -i color=black:s=108x192:d=7 kerja2/hening.mp4
+ffmpeg -f lavfi -i anoisesrc=a=0.0001:d=14 -f lavfi -i color=black:s=108x192:d=14 kerja2/hening.mp4
 node $K/scripts/render.mjs kerja2 kerja2/hening.mp4 kerja2/hasil.mp4
 ```
 

@@ -1,0 +1,103 @@
+{
+ "fps": 30,
+ "duration": 11.9,
+ "speakerFrames": 0,
+ "logo": "tachverse-logo.svg",
+ "header": "contoh hitungan",
+ "breaks": [
+  4,
+  8,
+  11,
+  16,
+  21
+ ],
+ "beats": [
+  {
+   "at": 0,
+   "theme": "blue",
+   "layout": "out"
+  },
+  {
+   "at": 6.6,
+   "theme": "yellow",
+   "layout": "out",
+   "lensY": 1000
+  }
+ ],
+ "receipts": [
+  {
+   "title": "UANG JAJAN",
+   "sub": "sebulan, contoh hitungan",
+   "x": 210,
+   "show": [
+    [
+     0,
+     6.1
+    ]
+   ],
+   "lines": [
+    {
+     "at": 0.8,
+     "l": "Jajan",
+     "r": "300.000"
+    },
+    {
+     "at": 2.25,
+     "l": "Kopi",
+     "r": "200.000"
+    },
+    {
+     "at": 3.4,
+     "l": "Sisa",
+     "r": "100.000",
+     "bold": true,
+     "rule": true,
+     "mark": 3.6,
+     "h": 1.5
+    }
+   ],
+   "notes": [
+    {
+     "at": 4.85,
+     "line": 1,
+     "type": "strike",
+     "text": "250.000",
+     "dy": -66,
+     "size": 78
+    }
+   ]
+  }
+ ],
+ "widgets": [
+  {
+   "type": "tear",
+   "at": 7.1,
+   "to": 10.3,
+   "y": 700,
+   "labels": [
+    "SISA",
+    "TOTAL 100 RIBU"
+   ],
+   "half": "50.000",
+   "rip": 8.05,
+   "stamp": 8.35,
+   "stampText": "-50%",
+   "now": 8.65,
+   "nowText": "tinggal separuh"
+  }
+ ],
+ "endcard": {
+  "at": 9.3,
+  "wordmark": "tachverse-wordmark.svg",
+  "lines": [
+   [
+    "Kopi naik",
+    "25%"
+   ],
+   [
+    "Sisa turun",
+    "50%"
+   ]
+  ]
+ }
+}
