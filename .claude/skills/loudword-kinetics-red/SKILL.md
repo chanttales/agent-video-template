@@ -42,13 +42,13 @@ Baca `references/analisis-gaya.md` sebelum menyusun adegan: di sana ada ukuran, 
  "scenes":[{"at":0,"in":"whip","bg":"paper","ghost":"HIRE","textY":268,
    "visual":{"type":"speaker"},
    "phrases":[{"words":[0,5],"key":[4,5],"break":[5]}]}],
- "endcard":{"at":27.85,"logo":"tachverse-logo.svg","label":"Tachverse"}}
+ "endcard":{"at":27.85,"logo":"tachverse-logo.svg","wordmark":"tachverse-wordmark.svg"}}
 ```
 
 - `words`/`key` = rentang indeks (inklusif) di words.json. Sebelum key = teks tipis, sesudahnya = ekor kecil. `break` = indeks yang memulai baris baru. Tanpa `key`, frasa hanya teks tipis.
 - `bg`: `paper` `black` `red`. `in`: `whip` `whipY` `iris` `zoom` `cut`.
 - `visual.type`: `speaker` | `portrait` (lingkaran + cincin) | `frame` (`src`, `h`) | `full` (`src`, `dim`, `scan`) | `object` (`src`, `w`, `y`; `hand`,`turn` untuk jarum stopwatch) | `orbit` (`src[]`, `n`, `into` = detik saat terisap ke lingkaran).
-- Merek bawaan **Tachverse**: salin `K/assets/tachverse-logo.svg` ke `P`. `logo` di tingkat atas = pojok kanan atas (otomatis hitam di krem, putih di hitam/merah); `endcard.logo` = dalam lingkaran penutup. Untuk merek lain, ganti keduanya dengan logo putih transparan, atau pakai `endcard.mark` (teks) + `size`. `label` tampil sesuai huruf besar-kecil yang ditulis.
+- Merek bawaan **Tachverse**: salin `K/assets/tachverse-logo.svg` dan `tachverse-wordmark.svg` ke `P`. `logo` di tingkat atas = pojok kanan atas (otomatis hitam di krem, putih di hitam/merah); `endcard.logo` = dalam lingkaran penutup. Untuk merek lain, ganti keduanya dengan logo putih transparan, atau pakai `endcard.mark` (teks) + `size`. `endcard.wordmark` = tulisan merek di bawah lingkaran (SVG putih, `wordmarkWidth` bawaan 500). Tanpa itu dipakai teks `label`, yang tampil sesuai huruf besar-kecil yang ditulis.
 - `days`: deret kotak yang terisi satu per satu (`labels`, `y`, `in`, `time`).
 - `speakerFrames` = jumlah file di `P/speaker`. `duration` = akhir ucapan + sekitar 1,8 detik untuk kartu penutup.
 

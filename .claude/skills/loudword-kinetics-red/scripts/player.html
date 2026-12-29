@@ -78,7 +78,7 @@ const S=P.scenes.map((s,n)=>{
   phs.forEach((p,k)=>p.t1=phs[k+1]?.t0??1e9);o.phs=phs;return o});
 const disc=el(st,'disc',{position:'absolute',zIndex:50,display:'none'});
 const E=P.endcard,ec=E?el(st,'sc black'):null;let em,el2;
-if(E){em=el(ec,'',{...box(540,860,440),display:'grid',placeItems:'center',color:'#fff',fontWeight:800,fontSize:px(E.size??150),letterSpacing:'-.05em'},E.logo?`<img src="/project/${E.logo}" style="width:54%;margin-top:4%">`:E.mark);el2=el(ec,'',{left:0,right:0,top:'1130px',textAlign:'center',fontWeight:700,fontSize:'92px',letterSpacing:'-.045em',textTransform:'none'},E.label)}
+if(E){em=el(ec,'',{...box(540,860,440),display:'grid',placeItems:'center',color:'#fff',fontWeight:800,fontSize:px(E.size??150),letterSpacing:'-.05em'},E.logo?`<img src="/project/${E.logo}" style="width:54%;margin-top:4%">`:E.mark);el2=el(ec,'',{left:0,right:0,top:'1130px',textAlign:'center',fontWeight:700,fontSize:'92px',letterSpacing:'-.045em',textTransform:'none'},E.wordmark?`<img src="/project/${E.wordmark}" style="width:${E.wordmarkWidth||500}px">`:E.label)}
 const list=E?[...S,{r:ec,an:[],phs:[],at:E.at,in:'iris',end:P.duration,circle:{x:540,y:860,d:440},endc:1}]:S;
 const gx=document.getElementById('gx'),gy=document.getElementById('gy');
 const DUR={whip:.36,whipY:.36,iris:.56,zoom:.26,cut:0};

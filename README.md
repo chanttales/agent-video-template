@@ -24,7 +24,7 @@ npm i --prefix kerja three
 node $K/scripts/broll.mjs kerja/broll kerja/node_modules/three
 cp $K/assets/contoh-project.json kerja/project.json
 cp $K/assets/contoh-words.json kerja/words.json
-cp $K/assets/tachverse-logo.svg kerja/
+cp $K/assets/tachverse-*.svg kerja/
 ffmpeg -f lavfi -i anoisesrc=a=0.0001:d=7 -f lavfi -i color=black:s=108x192:d=7 kerja/hening.mp4
 node $K/scripts/render.mjs kerja kerja/hening.mp4 kerja/hasil.mp4
 ```

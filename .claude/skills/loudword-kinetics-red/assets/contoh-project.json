@@ -110,7 +110,8 @@
  "endcard": {
   "at": 6.1,
   "label": "Tachverse",
-  "logo": "tachverse-logo.svg"
+  "logo": "tachverse-logo.svg",
+  "wordmark": "tachverse-wordmark.svg"
  },
  "logo": "tachverse-logo.svg"
 }
