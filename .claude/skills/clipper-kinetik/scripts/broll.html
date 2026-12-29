@@ -1,0 +1,82 @@
+<!doctype html><meta charset=utf8><style>body{margin:0;background:transparent}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry as RB} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const mat=(c,r=.4,m=0,o={})=>new T.MeshPhysicalMaterial({color:new T.Color(c,c,c),roughness:r,metalness:m,...o});
+const mesh=(g,m,x=0,y=0,z=0,p)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p&&p.add(o);return o};
+const box=(w,h,d,r=.04)=>new RB(w,h,d,5,r), cyl=(a,b,h,s=64)=>new T.CylinderGeometry(a,b,h,s), sph=r=>new T.SphereGeometry(r,64,48);
+const chrome=()=>mat(.75,.14,1), white=()=>mat(.82,.32,0,{clearcoat:1,clearcoatRoughness:.15}), black=()=>mat(.012,.12,0,{clearcoat:1});
+function limb(p,a,b,r,m){const A=new T.Vector3(...a),B=new T.Vector3(...b);const o=mesh(new T.CapsuleGeometry(r,A.distanceTo(B),12,32),m,0,0,0,p);
+  o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),B.clone().sub(A).normalize());return o}
+function sheetTex(kind=0){const c=document.createElement('canvas');c.width=620;c.height=877;const g=c.getContext('2d');g.fillStyle='#f4f4f4';g.fillRect(0,0,620,877);
+  g.fillStyle='#111';g.fillRect(50,55,300,34);g.fillStyle='#777';g.fillRect(50,105,190,12);
+  if(kind){g.fillStyle='#222';[90,150,120,210,180,260].forEach((h,i)=>g.fillRect(60+i*86,430-h,54,h));g.fillRect(50,432,520,4)}
+  for(let y=kind?480:160;y<820;y+=30){g.fillStyle='#999';g.fillRect(50,y,250+((y*37)%90),9);g.fillStyle='#333';g.fillRect(470,y,60+((y*13)%40),9)}
+  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t}
+function sheet(kind,bend=.25){const g=new T.PlaneGeometry(1.4,1.98,24,24),p=g.attributes.position;
+  for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);p.setZ(i,bend*(x*x*.6+Math.sin(y*1.6+x)*.3))}g.computeVertexNormals();
+  const o=new T.Mesh(g,new T.MeshStandardMaterial({map:sheetTex(kind),roughness:.7,side:2}));o.castShadow=o.receiveShadow=true;return o}
+const A={
+ robot(s){const g=new T.Group();s.add(g);const w=white(),k=black(),c=chrome();
+  const h=mesh(box(1.9,1.5,1.45,.55),w,0,1.55,0,g);h.rotation.set(.06,-.12,0);
+  mesh(box(1.55,1.02,.3,.42),k,0,0,.64,h);
+  const e=new T.MeshBasicMaterial({color:0xffffff});for(const x of[-.34,.34]){const o=mesh(new T.CapsuleGeometry(.09,.16,8,24),e,x,.03,.8,h)}
+  for(const x of[-1,1])mesh(cyl(.3,.3,.2),c,x*.98,0,0,h).rotation.z=Math.PI/2;
+  mesh(cyl(.03,.03,.5),c,0,.95,0,h);mesh(sph(.11),c,0,1.22,0,h);
+  mesh(cyl(.26,.3,.35),c,0,.68,0,g);mesh(box(1.6,1.5,1.05,.42),w,0,-.2,0,g);mesh(cyl(.3,.3,.08),k,0,.05,.52,g).rotation.x=Math.PI/2;mesh(cyl(.2,.2,.1),c,0,.05,.54,g).rotation.x=Math.PI/2;
+  for(const x of[-1,1]){mesh(sph(.29),c,x*.98,.25,0,g);limb(g,[x*1.05,.2,0],[x*1.3,-.5,.45],.17,w);mesh(sph(.2),c,x*1.32,-.6,.5,g);limb(g,[x*1.3,-.65,.55],[x*.65,-.98,1.25],.15,w);mesh(sph(.2),k,x*.55,-1,1.35,g)}
+  mesh(box(2.3,.1,1.2,.04),c,0,-1.25,1.45,g);const l=mesh(box(2.3,1.35,.08,.05),chrome(),0,-.62,2.2,g);l.rotation.x=.3;mesh(cyl(.12,.12,.03),k,0,0,.05,l).rotation.x=Math.PI/2;
+  mesh(box(3.5,.22,2.0,.08),mat(.03,.25),0,-1.43,1.3,g);return{pos:[1.1,1.0,9.2],look:[0,.42,.4],fov:32}},
+ briefcase(s){const g=new T.Group();s.add(g);const k=mat(.03,.42,0,{clearcoat:.5}),c=chrome();
+  mesh(box(3.2,2,.85,.16),k,0,-.6,0,g);mesh(box(3.24,.07,.89,.03),c,0,-.05,0,g);for(const x of[-.85,.85]){mesh(box(.34,.42,.1,.04),c,x,-.05,.45,g)}
+  const h=mesh(new T.TorusGeometry(.42,.085,24,64,Math.PI),k,0,.42,0,g);h.scale.set(1.2,.9,1);
+  const v=[[-1.5,.9,.5],[-.9,1.15,.8],[-.3,1.0,.6],[.3,1.5,.8],[.9,1.75,.75],[1.5,2.3,1]];
+  v.forEach(([x,y,H],i)=>{const m=i%2==0&&i<4&&i?black():white();mesh(box(.32,H,.32,.05),m,x,y+.35,-.75,g);mesh(cyl(.03,.03,H+.75),c,x,y+.35,-.75,g)});
+  g.rotation.y=-.35;return{pos:[0,1,9.5],look:[0,.95,0],fov:33}},
+ stopwatch(s){const g=new T.Group();s.add(g);const c=chrome();
+  const d=document.createElement('canvas');d.width=d.height=1400;const x=d.getContext('2d');x.fillStyle='#f3f3ee';x.fillRect(0,0,1400,1400);x.translate(700,700);
+  for(let i=0;i<60;i++){x.save();x.rotate(i*Math.PI/30);x.fillStyle='#111';const b=i%5==0;x.fillRect(b?-7:-3,-640,b?14:6,b?85:42);x.restore()}
+  x.fillStyle='#111';x.font='800 120px "Inter Display"';x.textAlign='center';x.textBaseline='middle';for(let i=1;i<=12;i++){const a=i*Math.PI/6;x.fillText(i*5,Math.sin(a)*470,-Math.cos(a)*470)}
+  const t=new T.CanvasTexture(d);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;
+  mesh(cyl(2,2,.5,128),c,0,0,0,g).rotation.x=Math.PI/2;mesh(new T.TorusGeometry(1.9,.17,32,128),c,0,0,.25,g);
+  const f=new T.Mesh(new T.CircleGeometry(1.78,128),new T.MeshStandardMaterial({map:t,roughness:.6}));f.position.z=.27;f.receiveShadow=true;g.add(f);
+  mesh(cyl(.2,.2,.5),c,0,2.2,0,g);mesh(cyl(.36,.36,.34,24),c,0,2.55,0,g);for(const q of[-.62,.62]){const b=mesh(cyl(.15,.15,.4),c,Math.sin(q)*2.2,Math.cos(q)*2.2,0,g);b.rotation.z=-q;const b2=mesh(cyl(.22,.22,.18,24),c,Math.sin(q)*2.44,Math.cos(q)*2.44,0,g);b2.rotation.z=-q}
+  return{pos:[0,.3,14],look:[0,.3,0],fov:23}},
+ chip(s){const g=new T.Group();s.add(g);mesh(new T.BoxGeometry(16,.2,16),mat(.025,.5),0,-.3,0,g);const c=chrome(),k=mat(.02,.3,0,{clearcoat:.6});
+  mesh(box(3.6,.3,3.6,.06),mat(.05,.5),0,-.02,0,g);mesh(box(2.5,.28,2.5,.1),mat(.6,.28,1),0,.24,0,g);
+  const d=document.createElement('canvas');d.width=d.height=700;const x=d.getContext('2d');x.fillStyle='#0b0b0b';x.fillRect(0,0,700,700);x.fillStyle='#fff';x.font='800 330px "Inter Display"';x.textAlign='center';x.textBaseline='middle';x.fillText('AI',350,370);const t=new T.CanvasTexture(d);t.anisotropy=8;t.colorSpace=T.SRGBColorSpace;
+  const f=mesh(new T.PlaneGeometry(1.9,1.9),new T.MeshStandardMaterial({map:t,roughness:.35}),0,.385,0,g);f.rotation.x=-Math.PI/2;
+  for(let i=0;i<14;i++)for(let q=0;q<4;q++){const u=-1.6+i*.246,o=new T.Group();o.rotation.y=q*Math.PI/2;g.add(o);mesh(box(.11,.07,.5,.02),c,u,-.12,2,o);
+    const L=1+((i*7+q*3)%5)*.55;mesh(new T.BoxGeometry(.05,.02,L),c,u,-.19,2.2+L/2,o);mesh(cyl(.075,.075,.03,20),c,u,-.18,2.2+L,o)}
+  const r=n=>{const v=Math.sin(n*91.7)*4375.5;return v-Math.floor(v)};for(let i=0;i<46;i++){const a=r(i)*6.28,R=3.9+r(i+50)*3,h=.15+r(i+9)*.7;i%3?mesh(box(.3+r(i+3)*.5,h,.3+r(i+4)*.4,.04),i%2?k:mat(.3,.4,.6),Math.cos(a)*R,h/2-.2,Math.sin(a)*R,g):mesh(cyl(.2,.2,.8),c,Math.cos(a)*R,.2,Math.sin(a)*R,g)}
+  return{pos:[4.2,5.2,6.2],look:[0,-.1,0],fov:36,bg:.02}},
+ room(s){const w=mat(.16,.85);mesh(new T.BoxGeometry(12,.2,16),mat(.07,.28),0,-.1,0,s);mesh(new T.BoxGeometry(12,7,.2),w,0,3.5,-4,s);mesh(new T.BoxGeometry(.2,7,16),w,4.6,3.5,0,s);
+  // window wall on the left: posts let the key light through
+  const f=mat(.04,.5);for(let z=-4;z<=4;z+=1.6)mesh(new T.BoxGeometry(.16,7,.14),f,-4.2,3.5,z,s);for(const y of[.6,2.6,4.6,6.6])mesh(new T.BoxGeometry(.16,.12,9),f,-4.2,y,0,s);
+  const gl=new T.Mesh(new T.PlaneGeometry(9,7),new T.MeshBasicMaterial({color:new T.Color(.55,.55,.55)}));gl.position.set(-4.6,3.5,0);gl.rotation.y=Math.PI/2;s.add(gl);
+  const chair=(x,z,r)=>{const g=new T.Group();g.position.set(x,0,z);g.rotation.y=r;s.add(g);const k=mat(.03,.5),c=chrome();mesh(box(1,.14,.95,.06),k,0,.95,0,g);const b=mesh(box(1,1.15,.12,.06),k,0,1.7,-.46,g);b.rotation.x=-.12;for(const a of[-.42,.42])for(const d of[-.4,.4])mesh(cyl(.035,.03,.95,20),c,a,.46,d,g);return g};
+  chair(.2,-.6,-.35);
+  const d=mat(.09,.3);mesh(box(3.6,.12,1.3,.03),d,.3,1.55,2.1,s);for(const x of[-1.35,1.95])mesh(box(.1,1.5,1.1,.02),d,x,.77,2.1,s);
+  const p=sheet(0,.03);p.scale.setScalar(.42);p.rotation.set(-Math.PI/2,0,.2);p.position.set(.2,1.63,2.1);s.add(p);
+  return{pos:[-.5,3.1,8.6],look:[.1,2.0,0],fov:46,bg:.01,env:.12,key:[-9,7,2.5],ki:9}},
+ archive(s){mesh(new T.BoxGeometry(14,.2,50),mat(.06,.22),0,-.1,-14,s);const r=n=>{const v=Math.sin(n*127.1)*43758.5;return v-Math.floor(v)};let n=0;
+  const pg=[mat(.75,.8),mat(.6,.8),mat(.5,.8)],k=mat(.03,.5);
+  for(let z=3;z>-24;z-=1.75)for(const sd of[-1,1])for(let q=0;q<2;q++){let y=0;const H=2.4+r(n+.5)*3.4+q*1.6;while(y<H){n++;const h=.07+r(n)*.2;const o=mesh(new T.BoxGeometry(1.25,h,1.5),r(n+7)>.8?k:pg[n%3],sd*(1.75+q*1.5)+(r(n+2)-.5)*.13,y+h/2,z+(r(n+3)-.5)*.13,s);o.rotation.y=(r(n+4)-.5)*.16;y+=h+.006}}
+  const g=new T.Mesh(new T.PlaneGeometry(5,9),new T.MeshBasicMaterial({color:0xffffff}));g.position.set(0,4,-26);s.add(g);s.fog=new T.Fog(0x050505,7,30);const L=new T.PointLight(0xffffff,320,40,1.6);L.position.set(0,4,-19);s.add(L);
+  return{pos:[0,2.1,8],look:[0,2.7,-10],fov:50,bg:.02,env:.16,key:[-3,10,8],ki:1.6}},
+ sheet0(s){const o=sheet(1,.35);o.rotation.set(-.35,.55,.25);s.add(o);return{pos:[0,0,7],look:[0,0,0],fov:24}},
+ sheet1(s){const o=sheet(0,.5);o.rotation.set(.5,-.6,-.4);s.add(o);return{pos:[0,0,7],look:[0,0,0],fov:24}},
+ sheet2(s){const o=sheet(1,-.45);o.rotation.set(.9,.3,.9);s.add(o);return{pos:[0,0,7],look:[0,0,0],fov:24}},
+};
+window.names=Object.keys(A);
+window.shot=async(name,w,h)=>{await Promise.all([document.fonts.load('800 100px "Inter Display"')]);
+  const r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setSize(w,h);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.ACESFilmicToneMapping;
+  const s=new T.Scene();s.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.03).texture;const c=A[name](s);s.environmentIntensity=c.env??.75;
+  if(c.bg!=null)s.background=new T.Color(c.bg,c.bg,c.bg);
+  const k=new T.DirectionalLight(0xffffff,c.ki??3.2);k.position.set(...(c.key||[-5,7,6]));k.castShadow=true;k.shadow.mapSize.set(4096,4096);k.shadow.radius=5;k.shadow.bias=-.0004;k.shadow.normalBias=.02;Object.assign(k.shadow.camera,{left:-10,right:10,top:10,bottom:-10,far:60});s.add(k);
+  const cam=new T.PerspectiveCamera(c.fov,w/h,.1,100);cam.position.set(...c.pos);cam.lookAt(...c.look);r.render(s,cam);
+  const o=document.createElement('canvas');o.width=w;o.height=h;const g=o.getContext('2d');g.filter='grayscale(1) contrast(1.12)';g.drawImage(r.domElement,0,0);const u=o.toDataURL('image/webp',.93);r.dispose();r.forceContextLoss();return u};
+window.ready=true;
+</script>

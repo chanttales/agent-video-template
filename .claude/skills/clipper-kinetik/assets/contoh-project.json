@@ -1,0 +1,115 @@
+{
+ "fps": 30,
+ "duration": 8.1,
+ "speakerFrames": 0,
+ "header": [
+  "Contoh",
+  "Clipper kinetik"
+ ],
+ "fix": {},
+ "scenes": [
+  {
+   "at": 0,
+   "bg": "paper",
+   "ghost": "IDE",
+   "visual": {
+    "type": "object",
+    "src": "broll/briefcase.webp",
+    "w": 1000,
+    "y": 1220
+   },
+   "phrases": [
+    {
+     "words": [
+      0,
+      2
+     ],
+     "key": [
+      0,
+      1
+     ]
+    },
+    {
+     "words": [
+      3,
+      6
+     ],
+     "key": [
+      6,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "at": 2.55,
+   "in": "whip",
+   "bg": "black",
+   "textY": 860,
+   "visual": {
+    "type": "orbit",
+    "src": [
+     "broll/sheet0.webp",
+     "broll/sheet1.webp",
+     "broll/sheet2.webp"
+    ],
+    "n": 16,
+    "into": 3.0999999999999996
+   },
+   "phrases": [
+    {
+     "words": [
+      7,
+      9
+     ],
+     "key": [
+      9,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "at": 3.9,
+   "in": "iris",
+   "bg": "paper",
+   "ghost": "AGENT",
+   "visual": {
+    "type": "object",
+    "src": "broll/robot.webp",
+    "w": 1000,
+    "y": 1230
+   },
+   "phrases": [
+    {
+     "words": [
+      10,
+      12
+     ],
+     "key": [
+      12,
+      12
+     ]
+    },
+    {
+     "words": [
+      13,
+      14
+     ],
+     "key": [
+      13,
+      14
+     ],
+     "break": [
+      14
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": {
+  "at": 6.1,
+  "mark": "OK",
+  "label": "selesai"
+ }
+}
