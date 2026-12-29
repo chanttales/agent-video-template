@@ -63,8 +63,8 @@ const S=P.scenes.map((s,n)=>{
       an.push(t=>{const q=v.into?io((t+T0-v.into)/.9-(k%5)*.06):0,e=1-out(t*1.4-(k%4)*.08),R2=(R+500*e)*(1-q),a=a0+t*.16+q*1.1;i.style.transform=`translate(${Math.cos(a)*R2}px,${Math.sin(a)*R2*1.25}px) rotate(${k*47+t*24+q*160}deg) scale(${1-q*.95})`;i.style.opacity=v.into?cl((R2-400)/110):1})}}
   if(s.days){const g=el(r,'days',{top:px(s.days.y??1600)},s.days.labels.map(d=>`<b>${d}<u>${d}</u></b>`).join('')),u=[...g.querySelectorAll('u')],b=[...g.children],[a,z]=s.days.time;
     an.push(t=>u.forEach((e,k)=>{const x=t+T0;e.style.transform=`scaleX(${out((x-a-(z-a)*k/7)/.16)})`;const q=out((x-s.days.in-k*.04)/.35);b[k].style.opacity=q;b[k].style.transform=`translateY(${50*(1-q)}px)`}))}
-  if(P.header&&s.bg=='paper'){const h=el(r,'head',{},`<span>${P.header[0]}</span><span>${P.header[1]}</span><i></i>`),i=h.querySelector('i');if(P.logo)h.children[1].style.right='80px';an.push(t=>i.style.transform=`scaleX(${out(t/1.0-.15)})`)}
-  if(P.logo){const i=img(r,P.logo,{right:'80px',top:'122px',height:'56px'});if(s.bg!='paper')i.style.filter='brightness(0) invert(1)'}
+  if(P.header&&s.bg=='paper'){const h=el(r,'head',{},`<span>${P.header[0]}</span><span>${P.header[1]}</span><i></i>`),i=h.querySelector('i');if(P.logo)h.children[1].style.right='100px';an.push(t=>i.style.transform=`scaleX(${out(t/1.0-.15)})`)}
+  if(P.logo){const i=img(r,P.logo,{right:'80px',top:'130px',height:'48px'});i.style.filter=s.bg=='paper'?'brightness(0)':'brightness(0) invert(1)'}
   const cr=s.credit??P.credit;if(cr){const c=el(r,'cred',{},cr);if(v.type=='speaker')c.style.color='#fff'}
   const phs=(s.phrases||[]).map((p,k)=>{
     const e=el(r,'ph',{top:px(p.y??s.textY??268)}),[a,b]=p.words,[ka,kb]=p.key||[b+1,b+1],ws=[];
@@ -78,7 +78,7 @@ const S=P.scenes.map((s,n)=>{
   phs.forEach((p,k)=>p.t1=phs[k+1]?.t0??1e9);o.phs=phs;return o});
 const disc=el(st,'disc',{position:'absolute',zIndex:50,display:'none'});
 const E=P.endcard,ec=E?el(st,'sc black'):null;let em,el2;
-if(E){em=el(ec,'',{...box(540,860,440),display:'grid',placeItems:'center',color:'#fff',fontWeight:800,fontSize:px(E.size??150),letterSpacing:'-.05em'},E.logo?`<img src="/project/${E.logo}" style="width:55%">`:E.mark);el2=el(ec,'',{left:0,right:0,top:'1130px',textAlign:'center',fontWeight:700,fontSize:'74px',letterSpacing:'-.04em'},E.label)}
+if(E){em=el(ec,'',{...box(540,860,440),display:'grid',placeItems:'center',color:'#fff',fontWeight:800,fontSize:px(E.size??150),letterSpacing:'-.05em'},E.logo?`<img src="/project/${E.logo}" style="width:60%">`:E.mark);el2=el(ec,'',{left:0,right:0,top:'1130px',textAlign:'center',fontWeight:700,fontSize:'92px',letterSpacing:'-.045em',textTransform:'none'},E.label)}
 const list=E?[...S,{r:ec,an:[],phs:[],at:E.at,in:'iris',end:P.duration,circle:{x:540,y:860,d:440},endc:1}]:S;
 const gx=document.getElementById('gx'),gy=document.getElementById('gy');
 const DUR={whip:.36,whipY:.36,iris:.56,zoom:.26,cut:0};

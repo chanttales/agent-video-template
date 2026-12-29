@@ -3,8 +3,8 @@
  "duration": 8.1,
  "speakerFrames": 0,
  "header": [
-  "Contoh",
-  "Loudword Kinetics"
+  "Tachverse",
+  "Contoh video"
  ],
  "fix": {},
  "scenes": [
@@ -109,7 +109,8 @@
  ],
  "endcard": {
   "at": 6.1,
-  "mark": "OK",
-  "label": "selesai"
- }
+  "label": "Tachverse",
+  "logo": "tachverse-logo.svg"
+ },
+ "logo": "tachverse-logo.svg"
 }
