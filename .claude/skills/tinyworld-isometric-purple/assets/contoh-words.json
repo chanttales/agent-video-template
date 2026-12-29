@@ -1,0 +1,90 @@
+{
+ "duration": 5.88,
+ "text": "dua teman satu kantor yang satu jalan kaki yang satu naik motor ongkosnya beda",
+ "words": [
+  {
+   "w": "dua",
+   "s": 0.2,
+   "e": 0.46,
+   "check": false
+  },
+  {
+   "w": "teman",
+   "s": 0.52,
+   "e": 0.78,
+   "check": false
+  },
+  {
+   "w": "satu",
+   "s": 0.84,
+   "e": 1.1,
+   "check": false
+  },
+  {
+   "w": "kantor",
+   "s": 1.16,
+   "e": 1.42,
+   "check": false
+  },
+  {
+   "w": "yang",
+   "s": 1.78,
+   "e": 2.04,
+   "check": false
+  },
+  {
+   "w": "satu",
+   "s": 2.1,
+   "e": 2.36,
+   "check": false
+  },
+  {
+   "w": "jalan",
+   "s": 2.42,
+   "e": 2.68,
+   "check": false
+  },
+  {
+   "w": "kaki",
+   "s": 2.74,
+   "e": 3.0,
+   "check": false
+  },
+  {
+   "w": "yang",
+   "s": 3.36,
+   "e": 3.62,
+   "check": false
+  },
+  {
+   "w": "satu",
+   "s": 3.68,
+   "e": 3.94,
+   "check": false
+  },
+  {
+   "w": "naik",
+   "s": 4.0,
+   "e": 4.26,
+   "check": false
+  },
+  {
+   "w": "motor",
+   "s": 4.32,
+   "e": 4.58,
+   "check": false
+  },
+  {
+   "w": "ongkosnya",
+   "s": 4.94,
+   "e": 5.2,
+   "check": false
+  },
+  {
+   "w": "beda",
+   "s": 5.26,
+   "e": 5.52,
+   "check": false
+  }
+ ]
+}

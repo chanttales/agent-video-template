@@ -7,6 +7,7 @@ Kumpulan skill Claude Code yang mengubah klip orang bicara menjadi short video v
 | `loudword-kinetics-red` | tipografi raksasa, pembicara hitam-putih, krem/hitam/merah | opini, kutipan kuat, podcast |
 | `plotline-charts-green` | satu garis grafik bercerita, pembicara berwarna, hijau/merah bata | uang, saham, risiko, penjelasan |
 | `papertrail-receipts-blue` | kolase kertas, struk, stiker foto, biru ke kuning | gaji, tabungan, biaya, hitungan |
+| `tinyworld-isometric-purple` | dunia miniatur 3D isometrik, pembicara di belakang maket, ungu | perbandingan, keseharian, tempat, perjalanan |
 
 ## Pakai
 
@@ -35,7 +36,7 @@ ffmpeg -f lavfi -i anoisesrc=a=0.0001:d=7 -f lavfi -i color=black:s=108x192:d=7 
 node $K/scripts/render.mjs kerja kerja/hening.mp4 kerja/hasil.mp4
 ```
 
-Untuk `plotline-charts-green` dan `papertrail-receipts-blue`, tanpa three.js dan B-roll (ganti nama di baris pertama):
+Untuk `plotline-charts-green`, `papertrail-receipts-blue`, dan `tinyworld-isometric-purple`, tanpa memasang three.js atau B-roll (ganti nama di baris pertama):
 
 ```bash
 export NODE_PATH="$(npm root -g)" K=.claude/skills/plotline-charts-green
