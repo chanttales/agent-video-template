@@ -7,19 +7,19 @@ Skill Claude Code yang mengubah klip orang bicara menjadi video vertikal 1080x19
 Butuh ffmpeg, Python 3, Node dengan Playwright (Chromium), dan font [Inter Display](https://rsms.me/inter/).
 
 ```bash
-bash .claude/skills/loudword/scripts/setup.sh
+bash .claude/skills/loudword-kinetics/scripts/setup.sh
 ```
 
 Perintah itu mengunduh model sekitar 1 GB. Lalu buka repo ini di Claude Code dan minta, misalnya:
 
-> Edit klip.mp4 pakai skill loudword. Jangan ubah ucapannya.
+> Edit klip.mp4 pakai skill loudword-kinetics. Jangan ubah ucapannya.
 
 ## Coba contohnya
 
 Tanpa model dan tanpa rekaman; suaranya hening.
 
 ```bash
-export NODE_PATH="$(npm root -g)" K=.claude/skills/loudword
+export NODE_PATH="$(npm root -g)" K=.claude/skills/loudword-kinetics
 npm i --prefix kerja three
 node $K/scripts/broll.mjs kerja/broll kerja/node_modules/three
 cp $K/assets/contoh-project.json kerja/project.json

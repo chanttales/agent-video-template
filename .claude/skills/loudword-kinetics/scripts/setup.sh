@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Install libraries and models (about 1 GB) into ~/.cache/loudword. Safe to re-run.
+# Install libraries and models (about 1 GB) into ~/.cache/loudword-kinetics. Safe to re-run.
 set -euo pipefail
-D="${1:-$HOME/.cache/loudword}"; mkdir -p "$D"; cd "$D"
+D="${1:-$HOME/.cache/loudword-kinetics}"; mkdir -p "$D"; cd "$D"
 R=https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models
 get(){ [ -d "$1" ] || { curl -fsSL -o "$1.part" "$R/$1.tar.bz2" && tar xjf "$1.part" && rm "$1.part"; }; }
 get sherpa-onnx-whisper-small & a=$!

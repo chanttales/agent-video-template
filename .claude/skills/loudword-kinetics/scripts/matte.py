@@ -17,7 +17,7 @@ ap.add_argument("--fps", type=int, default=30); ap.add_argument("--start", type=
 ap.add_argument("--end", type=float); ap.add_argument("--width", type=int, default=1080)
 ap.add_argument("--keep", action="append", default=[]); ap.add_argument("--jobs", type=int, default=4)
 ap.add_argument("--range", help=argparse.SUPPRESS)
-ap.add_argument("--model", default=os.path.expanduser("~/.cache/loudword/rvm.onnx"))
+ap.add_argument("--model", default=os.path.expanduser("~/.cache/loudword-kinetics/rvm.onnx"))
 a = ap.parse_args()
 os.makedirs(a.out, exist_ok=True)
 p = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height:format=duration",
