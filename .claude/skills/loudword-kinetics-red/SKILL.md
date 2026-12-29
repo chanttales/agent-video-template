@@ -20,7 +20,7 @@ Baca `references/analisis-gaya.md` sebelum menyusun adegan: di sana ada ukuran, 
 3. **Periksa transkrip.** Kata bertanda `check` cocoknya lemah. Baca seluruh kalimat dan perbaiki salah dengar yang jelas lewat `fix` di project.json (indeks kata -> teks), misalnya "hair" -> "hire". Jangan memperhalus ucapan. Kalau maknanya meragukan, laporkan ke pengguna.
 4. **Periksa matte** di atas merah dan krem. Kalau mic atau lengan boom bolong, ulangi dengan `--keep x,y,w,h` (pecahan 0-1).
 5. **Susun `P/project.json`** (di bawah). Contoh kecil yang bisa langsung dirender (tanpa pembicara): `assets/contoh-project.json` dan `assets/contoh-words.json`.
-6. **B-roll**: foto berlisensi dari pengguna, atau `node K/scripts/broll.mjs P/broll ~/.cache/loudword-kinetics-red/node_modules/three robot chip ...`. Bawaan: `robot briefcase stopwatch chip room archive sheet0-2`. Objek baru = satu fungsi di `broll.html`. Foto harus hitam-putih; objek harus PNG/WebP transparan.
+6. **B-roll**: foto berlisensi dari pengguna, atau `node K/scripts/broll.mjs P/broll ~/.cache/tachverse-video/node_modules/three robot chip ...`. Bawaan: `robot briefcase stopwatch chip room archive sheet0-2`. Objek baru = satu fungsi di `broll.html`. Foto harus hitam-putih; objek harus PNG/WebP transparan.
 7. **Pratinjau**: `node K/scripts/render.mjs P V x --stills 0.9,1.7,... P/st && python3 K/scripts/sheet.py P/st P/st.jpg`. Ambil satu frame saat tiap kata kunci tampil dan satu di tengah tiap transisi. LIHAT gambarnya, perbaiki, ulangi.
 8. **Render**: `node K/scripts/render.mjs P V hasil.mp4`, lalu periksa frame dari MP4 jadinya dan durasinya.
 

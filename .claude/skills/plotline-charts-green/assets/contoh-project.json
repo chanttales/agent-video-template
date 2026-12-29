@@ -1,0 +1,95 @@
+{
+ "fps": 30,
+ "duration": 9.14,
+ "speakerFrames": 0,
+ "logo": "tachverse-logo.svg",
+ "header": "Ilustrasi, bukan data pasar",
+ "states": {
+  "up": "Naik",
+  "crash": "Turun",
+  "calm": "Pelan"
+ },
+ "beats": [
+  {
+   "at": 0,
+   "theme": "up",
+   "layout": "out"
+  },
+  {
+   "at": 2.88,
+   "theme": "crash",
+   "layout": "out"
+  },
+  {
+   "at": 4.98,
+   "theme": "calm",
+   "layout": "out"
+  }
+ ],
+ "chart": {
+  "price": [
+   [
+    0,
+    0.35
+   ],
+   [
+    2.68,
+    0.95
+   ],
+   [
+    3.08,
+    0.9
+   ],
+   [
+    3.68,
+    0.1
+   ],
+   [
+    5.279999999999999,
+    0.08
+   ],
+   [
+    7.139999999999999,
+    0.5
+   ]
+  ],
+  "window": [
+   [
+    0,
+    4
+   ],
+   [
+    5.279999999999999,
+    4
+   ],
+   [
+    6.279999999999999,
+    7
+   ]
+  ]
+ },
+ "widgets": [
+  {
+   "type": "coins",
+   "at": 1.2,
+   "to": 2.98
+  }
+ ],
+ "shake": [
+  [
+   3.28,
+   14
+  ]
+ ],
+ "sfx": [
+  {
+   "at": 3.08,
+   "type": "drop"
+  }
+ ],
+ "endcard": {
+  "at": 7.04,
+  "theme": "up",
+  "wordmark": "tachverse-wordmark.svg"
+ }
+}

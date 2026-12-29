@@ -1,0 +1,102 @@
+{
+ "duration": 7.14,
+ "text": "harga naik cepat bikin orang lupa risiko lalu turun lebih cepat lagi yang pelan justru bertahan",
+ "words": [
+  {
+   "w": "harga",
+   "s": 0.2,
+   "e": 0.48,
+   "check": false
+  },
+  {
+   "w": "naik",
+   "s": 0.54,
+   "e": 0.82,
+   "check": false
+  },
+  {
+   "w": "cepat",
+   "s": 0.88,
+   "e": 1.16,
+   "check": false
+  },
+  {
+   "w": "bikin",
+   "s": 1.22,
+   "e": 1.5,
+   "check": false
+  },
+  {
+   "w": "orang",
+   "s": 1.56,
+   "e": 1.84,
+   "check": false
+  },
+  {
+   "w": "lupa",
+   "s": 1.9,
+   "e": 2.18,
+   "check": false
+  },
+  {
+   "w": "risiko",
+   "s": 2.24,
+   "e": 2.52,
+   "check": false
+  },
+  {
+   "w": "lalu",
+   "s": 3.08,
+   "e": 3.36,
+   "check": false
+  },
+  {
+   "w": "turun",
+   "s": 3.42,
+   "e": 3.7,
+   "check": false
+  },
+  {
+   "w": "lebih",
+   "s": 3.76,
+   "e": 4.04,
+   "check": false
+  },
+  {
+   "w": "cepat",
+   "s": 4.1,
+   "e": 4.38,
+   "check": false
+  },
+  {
+   "w": "lagi",
+   "s": 4.44,
+   "e": 4.72,
+   "check": false
+  },
+  {
+   "w": "yang",
+   "s": 5.28,
+   "e": 5.56,
+   "check": false
+  },
+  {
+   "w": "pelan",
+   "s": 5.62,
+   "e": 5.9,
+   "check": false
+  },
+  {
+   "w": "justru",
+   "s": 5.96,
+   "e": 6.24,
+   "check": false
+  },
+  {
+   "w": "bertahan",
+   "s": 6.3,
+   "e": 6.58,
+   "check": false
+  }
+ ]
+}

@@ -1,16 +1,21 @@
 # agent-video-template
 
-Skill Claude Code yang mengubah klip orang bicara menjadi video vertikal 1080x1920 bergaya tipografi kinetik: pembicara hitam-putih, palet krem/hitam/merah, dan kata kunci raksasa yang muncul saat diucapkan. Ucapan asli tidak diubah.
+Kumpulan skill Claude Code yang mengubah klip orang bicara menjadi short video vertikal 1080x1920. Ucapan asli tidak diubah.
+
+| Skill | Gaya | Cocok untuk |
+|---|---|---|
+| `loudword-kinetics-red` | tipografi raksasa, pembicara hitam-putih, krem/hitam/merah | opini, kutipan kuat, podcast |
+| `plotline-charts-green` | satu garis grafik bercerita, pembicara berwarna, hijau/merah bata | uang, saham, risiko, penjelasan |
 
 ## Pakai
 
-Butuh ffmpeg, Python 3, Node dengan Playwright (Chromium), dan font [Inter Display](https://rsms.me/inter/).
+Butuh ffmpeg, Python 3, Node dengan Playwright (Chromium), dan font [Inter Display](https://rsms.me/inter/) (hanya untuk `loudword-kinetics-red`).
 
 ```bash
 bash .claude/skills/loudword-kinetics-red/scripts/setup.sh
 ```
 
-Perintah itu mengunduh model sekitar 1 GB. Lalu buka repo ini di Claude Code dan minta, misalnya:
+Perintah itu mengunduh model sekitar 1 GB. Kedua skill berbagi model yang sama di `~/.cache/tachverse-video`. Lalu buka repo ini di Claude Code dan minta, misalnya:
 
 > Edit klip.mp4 pakai skill loudword-kinetics-red. Jangan ubah ucapannya.
 
@@ -29,10 +34,24 @@ ffmpeg -f lavfi -i anoisesrc=a=0.0001:d=7 -f lavfi -i color=black:s=108x192:d=7 
 node $K/scripts/render.mjs kerja kerja/hening.mp4 kerja/hasil.mp4
 ```
 
+Untuk `plotline-charts-green`, tanpa three.js dan B-roll:
+
+```bash
+export NODE_PATH="$(npm root -g)" K=.claude/skills/plotline-charts-green
+mkdir -p kerja2
+cp $K/assets/contoh-project.json kerja2/project.json
+cp $K/assets/contoh-words.json kerja2/words.json
+cp $K/assets/tachverse-*.svg kerja2/
+ffmpeg -f lavfi -i anoisesrc=a=0.0001:d=7 -f lavfi -i color=black:s=108x192:d=7 kerja2/hening.mp4
+node $K/scripts/render.mjs kerja2 kerja2/hening.mp4 kerja2/hasil.mp4
+```
+
 ## Isi
 
+Tiap skill di `.claude/skills/` berisi:
+
 - `SKILL.md`: alur kerja, aturan adegan, format `project.json`
-- `references/analisis-gaya.md`: ukuran, durasi, dan alasan gayanya
-- `scripts/`: transkrip, pemotong latar, B-roll 3D, perender, efek suara
+- `references/`: ukuran, durasi, dan alasan gayanya
+- `scripts/`: transkrip, pemotong latar, perender, efek suara
 
 Model diunduh terpisah dan punya lisensi sendiri (RobustVideoMatting: GPL-3.0).
