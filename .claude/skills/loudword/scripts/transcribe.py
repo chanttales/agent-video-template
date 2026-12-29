@@ -14,7 +14,7 @@ import numpy as np, sherpa_onnx
 ap = argparse.ArgumentParser()
 ap.add_argument("video"); ap.add_argument("out")
 ap.add_argument("--lang", default="id"); ap.add_argument("--text")
-ap.add_argument("--models", default=os.path.expanduser("~/.cache/clipper-kinetik"))
+ap.add_argument("--models", default=os.path.expanduser("~/.cache/loudword"))
 a = ap.parse_args()
 SR = 16000
 raw = subprocess.run(["ffmpeg", "-v", "error", "-i", a.video, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],

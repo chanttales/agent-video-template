@@ -1,9 +1,9 @@
 ---
-name: clipper-kinetik
-description: Ubah klip talking-head atau podcast menjadi video vertikal 9:16 bergaya tipografi kinetik editorial - pembicara hitam-putih yang dipotong dari latarnya, palet krem/hitam/merah, kata kunci raksasa yang muncul tepat saat diucapkan, B-roll hitam-putih, transisi whip dan iris. Pakai saat pengguna minta mengedit klip, podcast, reels, TikTok atau shorts dengan teks kinetik, "edit kayak clipper", caption per kata, atau gaya before/after seperti ini.
+name: loudword
+description: Ubah klip talking-head atau podcast menjadi video vertikal 9:16 bergaya tipografi kinetik editorial - pembicara hitam-putih yang dipotong dari latarnya, palet krem/hitam/merah, kata kunci raksasa yang muncul tepat saat diucapkan, B-roll hitam-putih, transisi whip dan iris. Pakai saat pengguna minta mengedit klip, podcast, reels, TikTok atau shorts dengan teks kinetik, "pakai loudword", caption per kata, atau gaya before/after seperti ini.
 ---
 
-# Clipper Kinetik
+# Loudword
 
 Input: satu video orang bicara. Output: MP4 1080x1920. Ucapan asli tidak pernah dipotong, diubah, atau diganti.
 
@@ -20,7 +20,7 @@ Baca `references/analisis-gaya.md` sebelum menyusun adegan: di sana ada ukuran, 
 3. **Periksa transkrip.** Kata bertanda `check` cocoknya lemah. Baca seluruh kalimat dan perbaiki salah dengar yang jelas lewat `fix` di project.json (indeks kata -> teks), misalnya "hair" -> "hire". Jangan memperhalus ucapan. Kalau maknanya meragukan, laporkan ke pengguna.
 4. **Periksa matte** di atas merah dan krem. Kalau mic atau lengan boom bolong, ulangi dengan `--keep x,y,w,h` (pecahan 0-1).
 5. **Susun `P/project.json`** (di bawah). Contoh kecil yang bisa langsung dirender (tanpa pembicara): `assets/contoh-project.json` dan `assets/contoh-words.json`.
-6. **B-roll**: foto berlisensi dari pengguna, atau `node K/scripts/broll.mjs P/broll ~/.cache/clipper-kinetik/node_modules/three robot chip ...`. Bawaan: `robot briefcase stopwatch chip room archive sheet0-2`. Objek baru = satu fungsi di `broll.html`. Foto harus hitam-putih; objek harus PNG/WebP transparan.
+6. **B-roll**: foto berlisensi dari pengguna, atau `node K/scripts/broll.mjs P/broll ~/.cache/loudword/node_modules/three robot chip ...`. Bawaan: `robot briefcase stopwatch chip room archive sheet0-2`. Objek baru = satu fungsi di `broll.html`. Foto harus hitam-putih; objek harus PNG/WebP transparan.
 7. **Pratinjau**: `node K/scripts/render.mjs P V x --stills 0.9,1.7,... P/st && python3 K/scripts/sheet.py P/st P/st.jpg`. Ambil satu frame saat tiap kata kunci tampil dan satu di tengah tiap transisi. LIHAT gambarnya, perbaiki, ulangi.
 8. **Render**: `node K/scripts/render.mjs P V hasil.mp4`, lalu periksa frame dari MP4 jadinya dan durasinya.
 
