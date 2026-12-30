@@ -12,6 +12,8 @@ shown: public domain, CC0, CC BY (needs the credit). Search in English, it finds
 Both sites limit how often one address may ask (Openverse: 10 searches a day without an account), so the
 tool waits when told to; a search can take a minute. Run it in the background.
 --crop is in fractions 0-1 and happens before the cut.
+--outline "x,y x,y ..." (fractions, after the crop) cuts along your own line instead: for drawings and
+engravings, where --cut leaves holes.
 """
 import argparse, concurrent.futures as cf, html, io, json, os, re, sys, threading, time, urllib.error, urllib.parse, urllib.request
 import numpy as np
@@ -19,7 +21,7 @@ from PIL import Image, ImageDraw, ImageOps
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("cmd", choices=["search", "pick", "add"]); ap.add_argument("project"); ap.add_argument("args", nargs="+")
-ap.add_argument("--n", type=int, default=12); ap.add_argument("--cut", action="store_true"); ap.add_argument("--crop")
+ap.add_argument("--n", type=int, default=12); ap.add_argument("--cut", action="store_true"); ap.add_argument("--crop"); ap.add_argument("--outline")
 ap.add_argument("--model", default=os.path.expanduser("~/.cache/tachverse-video/isnet.onnx"))
 a = ap.parse_args(); D = os.path.join(a.project, "foto"); S = os.path.join(D, "cari"); os.makedirs(S, exist_ok=True)
 slug = lambda q: re.sub(r"\W+", "-", q.lower()).strip("-")
@@ -91,6 +93,9 @@ def keep(path, name, info):
     im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
     if a.crop: x, y, w, h = map(float, a.crop.split(",")); im = im.crop((int(x * im.width), int(y * im.height), int((x + w) * im.width), int((y + h) * im.height)))
     if a.cut: im = cut(im)
+    if a.outline:
+        q = [tuple(float(v) for v in c.split(",")) for c in a.outline.split()]; m = Image.new("L", (im.width * 2, im.height * 2))
+        ImageDraw.Draw(m).polygon([(x * m.width, y * m.height) for x, y in q], fill=255); im = im.convert("RGBA"); im.putalpha(m.resize(im.size, Image.LANCZOS)); im = im.crop(m.resize(im.size).getbbox())
     im.thumbnail((1400, 1400), Image.LANCZOS); im.save(f"{D}/{name}.webp", quality=90)
     k = f"{D}/kredit.json"; c = json.load(open(k)) if os.path.exists(k) else {}; c[name] = info; json.dump(c, open(k, "w"), indent=1, ensure_ascii=False)
     print(f"{D}/{name}.webp", im.size, "|", info.get("licence", "dari pengguna"), "|", info.get("by", ""))
