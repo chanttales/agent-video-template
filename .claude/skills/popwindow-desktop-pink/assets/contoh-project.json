@@ -1,0 +1,154 @@
+{
+ "fps": 30,
+ "duration": 9.02,
+ "speakerFrames": 0,
+ "logo": "tachverse-logo.svg",
+ "header": "contoh",
+ "breaks": [
+  3,
+  6,
+  9
+ ],
+ "mark": [
+  2,
+  4,
+  8,
+  11
+ ],
+ "beats": [
+  {
+   "at": 0,
+   "layout": "cam"
+  }
+ ],
+ "windows": [
+  {
+   "type": "alert",
+   "at": 0.3,
+   "to": 1.58,
+   "x": 90,
+   "y": 600,
+   "w": 640,
+   "h": 240,
+   "title": "tugas",
+   "icon": "warn",
+   "color": "red",
+   "text": "Tugas baru!",
+   "size": 56,
+   "copies": 8,
+   "every": 0.12,
+   "dx": 36,
+   "dy": 60
+  },
+  {
+   "type": "doc",
+   "at": 1.68,
+   "to": 3.06,
+   "x": 170,
+   "y": 640,
+   "w": 740,
+   "h": 560,
+   "title": "daftar",
+   "color": "yellow",
+   "size": 52,
+   "lines": [
+    {
+     "at": 1.78,
+     "text": "balas pesan",
+     "dur": 0.2,
+     "box": 1,
+     "strike": 2.78
+    },
+    {
+     "at": 2.03,
+     "text": "rapikan berkas",
+     "dur": 0.2,
+     "box": 1,
+     "strike": 2.9
+    },
+    {
+     "at": 2.28,
+     "text": "buat laporan",
+     "dur": 0.2,
+     "box": 1,
+     "strike": 3.02
+    }
+   ]
+  },
+  {
+   "type": "flow",
+   "at": 3.11,
+   "to": 6.42,
+   "x": 50,
+   "y": 560,
+   "w": 980,
+   "h": 700,
+   "title": "alur",
+   "color": "hot",
+   "run": 4.94,
+   "nodes": [
+    {
+     "id": "a",
+     "x": 200,
+     "y": 160,
+     "text": "masuk",
+     "icon": "inbox",
+     "at": 3.26
+    },
+    {
+     "id": "b",
+     "x": 490,
+     "y": 430,
+     "text": "pilah",
+     "icon": "funnel",
+     "at": 3.66
+    },
+    {
+     "id": "c",
+     "x": 780,
+     "y": 160,
+     "text": "selesai",
+     "icon": "ok",
+     "at": 4.06
+    }
+   ],
+   "links": [
+    [
+     "a",
+     "b",
+     3.76
+    ],
+    [
+     "b",
+     "c",
+     4.16
+    ]
+   ]
+  }
+ ],
+ "cursor": [
+  [
+   -1,
+   900,
+   1600,
+   0
+  ],
+  [
+   2.78,
+   800,
+   1000,
+   1
+  ],
+  [
+   4.94,
+   900,
+   620,
+   1
+  ]
+ ],
+ "off": 6.17,
+ "endcard": {
+  "at": 6.42,
+  "wordmark": "tachverse-wordmark.svg"
+ }
+}

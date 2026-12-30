@@ -9,6 +9,7 @@ Kumpulan skill Claude Code yang mengubah klip orang bicara menjadi short video v
 | `papertrail-receipts-blue` | kolase kertas, struk, stiker foto, biru ke kuning | gaji, tabungan, biaya, hitungan |
 | `tinyworld-isometric-purple` | dunia miniatur 3D isometrik, pembicara di belakang maket, ungu | perbandingan, keseharian, tempat, perjalanan |
 | `pixelrun-arcade-orange` | game 8-bit, pembicara pixel-art, dialog RPG, oranye | perjuangan, karier, peringatan, rekaman kecil atau buram |
+| `popwindow-desktop-pink` | desktop penuh jendela pop-up, kursor, papan alur, merah muda | kerja, marketing, bisnis, sistem, langkah kerja |
 
 ## Pakai
 
@@ -33,11 +34,11 @@ node $K/scripts/broll.mjs kerja/broll kerja/node_modules/three
 cp $K/assets/contoh-project.json kerja/project.json
 cp $K/assets/contoh-words.json kerja/words.json
 cp $K/assets/tachverse-*.svg kerja/
-ffmpeg -f lavfi -i anoisesrc=a=0.0001:d=7 -f lavfi -i color=black:s=108x192:d=7 kerja/hening.mp4
+ffmpeg -y -f lavfi -i anoisesrc=a=0.0001:d=7 -f lavfi -i color=black:s=108x192:d=7 kerja/hening.mp4
 node $K/scripts/render.mjs kerja kerja/hening.mp4 kerja/hasil.mp4
 ```
 
-Untuk `plotline-charts-green`, `papertrail-receipts-blue`, `tinyworld-isometric-purple`, dan `pixelrun-arcade-orange`, tanpa memasang three.js atau B-roll (ganti nama di baris pertama):
+Untuk `plotline-charts-green`, `papertrail-receipts-blue`, `tinyworld-isometric-purple`, `pixelrun-arcade-orange`, dan `popwindow-desktop-pink`, tanpa memasang three.js atau B-roll (ganti nama di baris pertama):
 
 ```bash
 export NODE_PATH="$(npm root -g)" K=.claude/skills/plotline-charts-green
@@ -45,7 +46,7 @@ mkdir -p kerja2
 cp $K/assets/contoh-project.json kerja2/project.json
 cp $K/assets/contoh-words.json kerja2/words.json
 cp $K/assets/tachverse-*.svg kerja2/
-ffmpeg -f lavfi -i anoisesrc=a=0.0001:d=14 -f lavfi -i color=black:s=108x192:d=14 kerja2/hening.mp4
+ffmpeg -y -f lavfi -i anoisesrc=a=0.0001:d=14 -f lavfi -i color=black:s=108x192:d=14 kerja2/hening.mp4
 node $K/scripts/render.mjs kerja2 kerja2/hening.mp4 kerja2/hasil.mp4
 ```
 
