@@ -1,0 +1,60 @@
+{
+ "duration": 4.94,
+ "text": "ide besar mulai dari catatan kecil lalu tumbuh pelan",
+ "words": [
+  {
+   "w": "ide",
+   "s": 0.2,
+   "e": 0.48,
+   "check": false
+  },
+  {
+   "w": "besar",
+   "s": 0.56,
+   "e": 0.84,
+   "check": false
+  },
+  {
+   "w": "mulai",
+   "s": 1.42,
+   "e": 1.7,
+   "check": false
+  },
+  {
+   "w": "dari",
+   "s": 1.78,
+   "e": 2.06,
+   "check": false
+  },
+  {
+   "w": "catatan",
+   "s": 2.14,
+   "e": 2.42,
+   "check": false
+  },
+  {
+   "w": "kecil",
+   "s": 2.5,
+   "e": 2.78,
+   "check": false
+  },
+  {
+   "w": "lalu",
+   "s": 3.36,
+   "e": 3.64,
+   "check": false
+  },
+  {
+   "w": "tumbuh",
+   "s": 3.72,
+   "e": 4.0,
+   "check": false
+  },
+  {
+   "w": "pelan",
+   "s": 4.08,
+   "e": 4.36,
+   "check": false
+  }
+ ]
+}

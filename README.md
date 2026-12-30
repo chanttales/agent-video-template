@@ -11,6 +11,7 @@ Kumpulan skill Claude Code yang mengubah klip orang bicara menjadi short video v
 | `pixelrun-arcade-orange` | game 8-bit, pembicara pixel-art, dialog RPG, oranye | perjuangan, karier, peringatan, rekaman kecil atau buram |
 | `popwindow-desktop-pink` | desktop penuh jendela pop-up, kursor, papan alur, merah muda | kerja, marketing, bisnis, sistem, langkah kerja |
 | `pawnstage-cinema-mono` | adegan 3D sinematik, bidak catur, koin, pembicara di laptop, hitam putih merah | uang, ekonomi, mindset, metafora, rekaman lanskap |
+| `scrapcut-collage-lime` | kolase guntingan foto, kata kunci hijau limau di belakang kepala, panggung merah, plus video "mentah vs jadi" | opini, edukasi, sosial, ekonomi, bahan untuk calon klien |
 
 ## Pakai
 
