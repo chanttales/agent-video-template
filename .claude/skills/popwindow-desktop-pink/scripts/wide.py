@@ -12,7 +12,7 @@ ap.add_argument("--band"); ap.add_argument("--ranges"); ap.add_argument("--fps",
 a = ap.parse_args()
 if a.find:
     r = subprocess.run(["ffmpeg", "-i", a.video, "-vf", "scale=360:-2,select='gt(scene,0.1)',showinfo", "-f", "null", "-"], capture_output=True, text=True).stderr
-    raise SystemExit(" ".join(re.findall(r"pts_time:([\d.]+)", r)))
+    print(" ".join(re.findall(r"pts_time:([\d.]+)", r))); raise SystemExit
 os.makedirs(a.out, exist_ok=True); y, h = a.band.split(":")
 rs = [[round(float(x) * a.fps) for x in r.split("-")] for r in a.ranges.split(",")]
 def cut(r):
