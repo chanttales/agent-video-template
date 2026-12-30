@@ -1,0 +1,50 @@
+---
+name: pawnstage-cinema-mono
+description: Ubah klip talking-head menjadi video vertikal 9:16 dengan adegan 3D sinematik ala studio - bidak catur, tumpukan koin emas, rumah kayu, surat dengan stempel, huruf besar bercahaya, cahaya jendela, dan pembicara yang tampil di layar laptop di atas meja; warna hitam dan putih dengan aksen merah. Dirender dengan Blender Cycles. Pakai untuk klip soal uang, ekonomi, ketimpangan, mindset, risiko, bisnis, atau keputusan yang cocok dijelaskan lewat metafora benda, saat rekaman aslinya lanskap, atau saat pengguna minta gaya "3D", "sinematik", "catur", "realistis", "metafora". Rendernya paling lama di antara semua skill (sekitar satu jam untuk 45 detik video). Untuk dunia mini 3D yang cepat pakai tinyworld-isometric-purple; untuk hitungan angka pakai papertrail-receipts-blue; untuk naik-turun harga pakai plotline-charts-green; untuk opini pakai loudword-kinetics-red; untuk langkah kerja pakai popwindow-desktop-pink; untuk perjuangan pakai pixelrun-arcade-orange.
+---
+
+# Pawnstage Cinema Mono
+
+Input: satu video orang bicara. Output: MP4 1080x1920. Ucapan asli tidak pernah dipotong atau diubah.
+
+Ide intinya: **setiap kalimat dimainkan oleh benda sungguhan.** Orang = bidak, uang = koin emas, laporan = kertas di meja. Satu adegan, satu benda, satu kata merah. Baca `references/gaya.md` sebelum menyusun adegan.
+
+## Alur
+
+`K` = folder skill ini, `V` = video, `P` = folder kerja.
+
+1. `bash K/scripts/setup.sh` (sekali saja; memasang model suara dan Blender versi Python).
+2. `python3 K/scripts/transcribe.py V P/words.json --lang id`. Bandingkan baris `CTC` dan `TEXT`, tulis transkrip yang benar ke berkas, lalu ulangi dengan `--text berkas.txt`. Kata yang masih ragu disampaikan ke pengguna.
+3. Gambar pembicara: `python3 K/scripts/wide.py V P/speaker --band y:h --ranges 0-DURASI`. `y:h` = bidang gambar dalam piksel. Rekaman lanskap di antara latar blur: ambil bidang tengahnya saja. Rekaman vertikal penuh: ambil potongan 16:9 di sekitar wajah.
+4. Tulis `P/project.json` (lebih mudah lewat skrip Python kecil), salin `K/assets/tachverse-*.svg` ke `P`.
+5. **Pratinjau dulu.** Di salinan folder kerja: `python3 K/scripts/scenes.py P2 --width 324 --samples 8 --stills 1.2,3.4`, lalu `node K/scripts/render.mjs P2 V x --stills 1.2,3.4 P2/st` dan `python3 K/scripts/sheet.py P2/st P2/st.jpg`. Pakai detik dari frame yang dirender (lihat `step`). Perbaiki sampai semua adegan benar; mengulang render penuh itu mahal.
+6. `python3 K/scripts/scenes.py P` di latar belakang. Kira-kira 2 sampai 6 detik per frame di 4 inti CPU. Kalau terputus, jalankan lagi: frame yang sudah ada dilewati. Setelah mengubah satu adegan, hapus frame adegan itu di `P/plates` lalu jalankan dengan `--shots id`.
+7. `NODE_PATH=$(npm root -g) node K/scripts/render.mjs P V OUT.mp4` (perlu Playwright), lalu cek frame dan sinkron suara.
+
+## project.json
+
+- `shots[]`: `id`, `set`, `at`, `to`, `cam`, `props`, `lights`, `alarm`, `exposure`, `step`. Adegan harus menyambung tanpa celah. `step: 2` (bawaan) merender tiap dua frame dan mencampur sisanya; `step: 1` untuk benda yang jatuh cepat.
+- Satuan: tinggi bidak = 1, lantai z = 0, kamera melihat ke +y.
+- `set`: `stage` (ruang hitam, lantai mengilap; `alarm` = detik lampu jadi merah; `lights.spot` lebar sorot, `key` terang, `reveal` detik benda di belakang ikut terang), `gallery` (ruang putih, bayangan jendela), `table` (meja kayu, cahaya jendela), `desk` (ruang kerja hangat untuk laptop). `lights.look` dan `dir` mengarahkan cahaya jendela.
+- `cam`: `pos` ke `pos2`, `look` ke `look2`, `fov` tegak (44-48 untuk vertikal), `focus`, `focus2` + `rack` (detik pindah fokus), `blur`, `shake`.
+- `props[]` (`type`):
+  - `pawn`: `x`, `y`, `scale`, `color` (`marble` `black` `gold`), `gold` (detik berubah emas), `rise` [[detik, durasi, z]], `hop` [detik], `fall` {`at`, `dir` derajat}.
+  - `coins`: `n`, `scale`, `grow` [mulai, selesai]. Tinggi satu koin 0,04 x skala.
+  - `house`: `scale`, `turn`. `laptop`: layarnya diisi pembicara. `books`, `box`.
+  - `text`: huruf 3D. Bawaan = bercahaya dan memantul di lantai (`color` `red` `gold` `white`, `at`, `dur`, `to`, `ghost`, `from`). `solid: 1` = huruf padat (`color` nama bahan).
+  - `paper`: `title`, `rows`, `label`, `big`, `foot`, `stamp` {`at`, `text`, `x`, `y`, `w`, `turn`}.
+- `captions[]`: `to`, `y` (tengah blok, piksel), `ink` (`light` untuk latar gelap, `dark` untuk `gallery`), `lines[]` dengan `w` [indeks kata awal, akhir], `t` (tulisan pengganti, mis. "100 JUTA"), `size`, `c` (`red` `gold`). Teks mengecil sendiri kalau kepanjangan dan muncul mengikuti ucapan.
+- `iris[]`: {`at`, `x`, `y`} lingkaran yang membuka adegan yang dimulai pada `at`.
+- `endcard` (`at`, `wordmark`), `logo`, `grain`, `sfx[]` (`hit` `coin` `tick` `stamp` `shine` `switch` `whoosh`). Koin, stempel, dan lampu sudah berbunyi sendiri.
+- `speakerFrames` = jumlah file di `P/speaker` (0 = tanpa pembicara). `duration` = akhir ucapan + sekitar 2,7 detik.
+
+## Aturan
+
+- Jumlah koin dan tinggi menara adalah ilustrasi. Angka di kertas hanya yang diucapkan atau hasil langsungnya. Beri tahu pengguna.
+- Satu kata atau angka merah per blok teks. Emas hanya untuk yang untung.
+- Teks di ruang kosong, tidak menutupi wajah, bidak utama, atau angka di kertas.
+- Pembicara tampil paling lama tiap 12 detik, terutama saat kalimat pembuka contoh dan kesimpulan.
+- Laptop, rumah, dan surat dibuat generik, tanpa logo merek. Jangan memakai logo atau rekaman dari video acuan.
+- Merek bawaan Tachverse; merek lain cukup mengganti `logo` dan `wordmark` (SVG satu warna).
+
+Lisensi: Blender (`bpy`) GPL, dipasang terpisah; font Anton dan Schibsted Grotesk OFL (`assets/fonts`).

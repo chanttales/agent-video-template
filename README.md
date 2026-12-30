@@ -10,6 +10,7 @@ Kumpulan skill Claude Code yang mengubah klip orang bicara menjadi short video v
 | `tinyworld-isometric-purple` | dunia miniatur 3D isometrik, pembicara di belakang maket, ungu | perbandingan, keseharian, tempat, perjalanan |
 | `pixelrun-arcade-orange` | game 8-bit, pembicara pixel-art, dialog RPG, oranye | perjuangan, karier, peringatan, rekaman kecil atau buram |
 | `popwindow-desktop-pink` | desktop penuh jendela pop-up, kursor, papan alur, merah muda | kerja, marketing, bisnis, sistem, langkah kerja |
+| `pawnstage-cinema-mono` | adegan 3D sinematik, bidak catur, koin, pembicara di laptop, hitam putih merah | uang, ekonomi, mindset, metafora, rekaman lanskap |
 
 ## Pakai
 
@@ -48,6 +49,20 @@ cp $K/assets/contoh-words.json kerja2/words.json
 cp $K/assets/tachverse-*.svg kerja2/
 ffmpeg -y -f lavfi -i anoisesrc=a=0.0001:d=14 -f lavfi -i color=black:s=108x192:d=14 kerja2/hening.mp4
 node $K/scripts/render.mjs kerja2 kerja2/hening.mp4 kerja2/hasil.mp4
+```
+
+Untuk `pawnstage-cinema-mono`, adegan 3D-nya dirender dulu dengan Blender (jalankan `setup.sh` skill itu sekali):
+
+```bash
+export NODE_PATH="$(npm root -g)" K=.claude/skills/pawnstage-cinema-mono
+bash $K/scripts/setup.sh
+mkdir -p kerja3
+cp $K/assets/contoh-project.json kerja3/project.json
+cp $K/assets/contoh-words.json kerja3/words.json
+cp $K/assets/tachverse-*.svg kerja3/
+ffmpeg -y -f lavfi -i anoisesrc=a=0.0001:d=14 -f lavfi -i color=black:s=108x192:d=14 kerja3/hening.mp4
+python3 $K/scripts/scenes.py kerja3 --width 360 --samples 8
+node $K/scripts/render.mjs kerja3 kerja3/hening.mp4 kerja3/hasil.mp4
 ```
 
 ## Isi
