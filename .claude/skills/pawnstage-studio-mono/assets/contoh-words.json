@@ -1,0 +1,60 @@
+{
+ "duration": 4.44,
+ "text": "mulai dari satu langkah kecil. besok jadi lebih tinggi.",
+ "words": [
+  {
+   "w": "mulai",
+   "s": 0.2,
+   "e": 0.48,
+   "check": false
+  },
+  {
+   "w": "dari",
+   "s": 0.56,
+   "e": 0.84,
+   "check": false
+  },
+  {
+   "w": "satu",
+   "s": 0.92,
+   "e": 1.2,
+   "check": false
+  },
+  {
+   "w": "langkah",
+   "s": 1.28,
+   "e": 1.56,
+   "check": false
+  },
+  {
+   "w": "kecil.",
+   "s": 1.64,
+   "e": 1.92,
+   "check": false
+  },
+  {
+   "w": "besok",
+   "s": 2.5,
+   "e": 2.78,
+   "check": false
+  },
+  {
+   "w": "jadi",
+   "s": 2.86,
+   "e": 3.14,
+   "check": false
+  },
+  {
+   "w": "lebih",
+   "s": 3.22,
+   "e": 3.5,
+   "check": false
+  },
+  {
+   "w": "tinggi.",
+   "s": 3.58,
+   "e": 3.86,
+   "check": false
+  }
+ ]
+}

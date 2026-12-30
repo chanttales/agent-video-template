@@ -10,7 +10,8 @@ Kumpulan skill Claude Code yang mengubah klip orang bicara menjadi short video v
 | `tinyworld-isometric-purple` | dunia miniatur 3D isometrik, pembicara di belakang maket, ungu | perbandingan, keseharian, tempat, perjalanan |
 | `pixelrun-arcade-orange` | game 8-bit, pembicara pixel-art, dialog RPG, oranye | perjuangan, karier, peringatan, rekaman kecil atau buram |
 | `popwindow-desktop-pink` | desktop penuh jendela pop-up, kursor, papan alur, merah muda | kerja, marketing, bisnis, sistem, langkah kerja |
-| `pawnstage-cinema-mono` | adegan 3D sinematik, bidak catur, koin, pembicara di laptop, hitam putih merah | uang, ekonomi, mindset, metafora, rekaman lanskap |
+| `pawnstage-studio-mono` | adegan 3D studio dengan Three.js, bidak catur, koin, pembicara di laptop, hitam putih merah | uang, ekonomi, mindset, metafora, rekaman lanskap |
+| `pawnstage-cinema-mono` | gaya yang sama dirender dengan Blender: pantulan dan cahaya lebih realistis, jauh lebih lama | sama, kalau waktu render tidak masalah |
 | `scrapcut-collage-lime` | kolase guntingan foto, kata kunci hijau limau di belakang kepala, panggung merah, plus video "mentah vs jadi" | opini, edukasi, sosial, ekonomi, bahan untuk calon klien |
 
 ## Pakai
@@ -52,19 +53,20 @@ ffmpeg -y -f lavfi -i anoisesrc=a=0.0001:d=14 -f lavfi -i color=black:s=108x192:
 node $K/scripts/render.mjs kerja2 kerja2/hening.mp4 kerja2/hasil.mp4
 ```
 
-Untuk `pawnstage-cinema-mono`, adegan 3D-nya dirender dulu dengan Blender (jalankan `setup.sh` skill itu sekali):
+Untuk `pawnstage-studio-mono`, adegan 3D-nya dirender dulu:
 
 ```bash
-export NODE_PATH="$(npm root -g)" K=.claude/skills/pawnstage-cinema-mono
-bash $K/scripts/setup.sh
+export NODE_PATH="$(npm root -g)" K=.claude/skills/pawnstage-studio-mono
 mkdir -p kerja3
 cp $K/assets/contoh-project.json kerja3/project.json
 cp $K/assets/contoh-words.json kerja3/words.json
 cp $K/assets/tachverse-*.svg kerja3/
 ffmpeg -y -f lavfi -i anoisesrc=a=0.0001:d=14 -f lavfi -i color=black:s=108x192:d=14 kerja3/hening.mp4
-python3 $K/scripts/scenes.py kerja3 --width 360 --samples 8
+node $K/scripts/scenes.mjs kerja3 --width 540
 node $K/scripts/render.mjs kerja3 kerja3/hening.mp4 kerja3/hasil.mp4
 ```
+
+Untuk `pawnstage-cinema-mono`, ganti nama skill di baris pertama, jalankan `bash $K/scripts/setup.sh` sekali (memasang Blender), dan ganti baris `scenes.mjs` dengan `python3 $K/scripts/scenes.py kerja3 --width 360 --samples 8`.
 
 ## Isi
 
