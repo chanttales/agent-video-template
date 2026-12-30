@@ -21,5 +21,5 @@ await Promise.all(Array.from({length:jobs},async(_,k)=>{const{b,p}=k?await open(
 srv.close();
 fs.writeFileSync(tmp+'/cuts.json',JSON.stringify({...meta,duration:meta.frames/meta.fps}));
 await run('python3',[here+'/sfx.py',src,tmp+'/cuts.json',tmp+'/mix.wav']);
-await run('ffmpeg',['-v','error','-y','-framerate',String(meta.fps),'-i',tmp+'/%05d.jpg','-i',tmp+'/mix.wav','-c:v','libx264','-preset','medium','-crf','17','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709:out_range=tv','-c:a','aac','-b:a','192k','-movflags','+faststart',out]);
+await run('ffmpeg',['-v','error','-y','-framerate',String(meta.fps),'-i',tmp+'/%05d.jpg','-i',tmp+'/mix.wav','-c:v','libx264','-preset','medium','-crf','20','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709:out_range=tv','-c:a','aac','-b:a','192k','-movflags','+faststart',out]);
 fs.rmSync(tmp,{recursive:true});console.log('done',out,((Date.now()-t0)/1000).toFixed(0)+'s');
