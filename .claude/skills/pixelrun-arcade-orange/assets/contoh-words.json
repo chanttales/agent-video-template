@@ -1,0 +1,90 @@
+{
+ "duration": 6.84,
+ "text": "kerja makin banyak. waktu tetap sama. jadi lari lebih cepat, tapi jangan lupa istirahat.",
+ "words": [
+  {
+   "w": "kerja",
+   "s": 0.2,
+   "e": 0.48,
+   "check": false
+  },
+  {
+   "w": "makin",
+   "s": 0.56,
+   "e": 0.84,
+   "check": false
+  },
+  {
+   "w": "banyak.",
+   "s": 0.92,
+   "e": 1.2,
+   "check": false
+  },
+  {
+   "w": "waktu",
+   "s": 1.68,
+   "e": 1.96,
+   "check": false
+  },
+  {
+   "w": "tetap",
+   "s": 2.04,
+   "e": 2.32,
+   "check": false
+  },
+  {
+   "w": "sama.",
+   "s": 2.4,
+   "e": 2.68,
+   "check": false
+  },
+  {
+   "w": "jadi",
+   "s": 3.16,
+   "e": 3.44,
+   "check": false
+  },
+  {
+   "w": "lari",
+   "s": 3.52,
+   "e": 3.8,
+   "check": false
+  },
+  {
+   "w": "lebih",
+   "s": 3.88,
+   "e": 4.16,
+   "check": false
+  },
+  {
+   "w": "cepat,",
+   "s": 4.24,
+   "e": 4.52,
+   "check": false
+  },
+  {
+   "w": "tapi",
+   "s": 5.0,
+   "e": 5.28,
+   "check": false
+  },
+  {
+   "w": "jangan",
+   "s": 5.36,
+   "e": 5.64,
+   "check": false
+  },
+  {
+   "w": "lupa",
+   "s": 5.72,
+   "e": 6.0,
+   "check": false
+  },
+  {
+   "w": "istirahat.",
+   "s": 6.08,
+   "e": 6.36,
+   "check": false
+  }
+ ]
+}

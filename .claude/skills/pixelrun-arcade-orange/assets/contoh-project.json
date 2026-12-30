@@ -1,0 +1,158 @@
+{
+ "fps": 30,
+ "duration": 9.94,
+ "speakerFrames": 0,
+ "logo": "tachverse-logo.svg",
+ "header": "LV.1",
+ "hearts": [
+  4.16
+ ],
+ "breaks": [
+  3,
+  6,
+  10
+ ],
+ "mark": {
+  "2": "red",
+  "5": "teal",
+  "8": "teal",
+  "9": "teal",
+  "13": "gold"
+ },
+ "beats": [
+  {
+   "at": 0,
+   "layout": "play"
+  },
+  {
+   "at": 2.96,
+   "layout": "play",
+   "theme": "dark"
+  },
+  {
+   "at": 4.8,
+   "layout": "play"
+  }
+ ],
+ "speed": [
+  [
+   0,
+   0,
+   70
+  ],
+  [
+   3.06,
+   0.3,
+   150
+  ],
+  [
+   3.86,
+   0.5,
+   250
+  ],
+  [
+   4.8,
+   0.4,
+   40
+  ]
+ ],
+ "scenes": [
+  {
+   "type": "stats",
+   "at": -1,
+   "to": 2.96,
+   "title": "STATUS",
+   "rows": [
+    {
+     "label": "KERJA",
+     "icon": "",
+     "at": 0.3,
+     "from": 0.3,
+     "to": 0.95,
+     "color": "red",
+     "end": "NAIK",
+     "endColor": "red"
+    },
+    {
+     "label": "WAKTU",
+     "icon": "",
+     "at": 1.68,
+     "from": 0.5,
+     "to": 0.5,
+     "color": "teal",
+     "end": "TETAP",
+     "endColor": "teal"
+    }
+   ]
+  },
+  {
+   "type": "gauge",
+   "at": 2.96,
+   "to": 4.8,
+   "front": 1,
+   "from": 0.3,
+   "keys": [
+    [
+     3.66,
+     0.6,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "void",
+   "at": 2.96,
+   "to": 4.8,
+   "w": 20,
+   "ws": [
+    [
+     3.16,
+     0.7,
+     56
+    ],
+    [
+     4.06,
+     0.4,
+     24
+    ]
+   ]
+  },
+  {
+   "type": "runner",
+   "at": 2.96,
+   "to": 4.8,
+   "x": 120,
+   "xs": [
+    [
+     3.16,
+     0.8,
+     96
+    ],
+    [
+     4.06,
+     0.4,
+     130
+    ]
+   ],
+   "tired": 1
+  },
+  {
+   "type": "runner",
+   "at": 4.8,
+   "to": 7.14,
+   "x": 80
+  },
+  {
+   "type": "title",
+   "at": 6.0,
+   "to": 7.14,
+   "text": "ISTIRAHAT",
+   "color": "teal"
+  }
+ ],
+ "endcard": {
+  "at": 7.14,
+  "wordmark": "tachverse-wordmark.svg",
+  "text": "LANJUT?"
+ }
+}
