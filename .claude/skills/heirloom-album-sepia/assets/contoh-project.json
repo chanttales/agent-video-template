@@ -1,0 +1,138 @@
+{
+ "fps": 30,
+ "duration": 8.4,
+ "logo": "tachverse-logo.svg",
+ "scenes": [
+  {
+   "at": 0,
+   "bg": "leaf",
+   "items": [
+    {
+     "type": "write",
+     "w": [
+      0,
+      2
+     ],
+     "y": 330,
+     "size": 110
+    },
+    {
+     "type": "write",
+     "w": [
+      3,
+      3
+     ],
+     "y": 520,
+     "hand": "apple",
+     "size": 130,
+     "c": "rust"
+    },
+    {
+     "type": "oval",
+     "at": 0.3,
+     "who": "bapak",
+     "x": 320,
+     "y": 950
+    },
+    {
+     "type": "oval",
+     "at": 1.14,
+     "who": "bapak",
+     "x": 770,
+     "y": 950
+    },
+    {
+     "type": "art",
+     "at": 1.56,
+     "kind": "ledger",
+     "y": 1480
+    }
+   ]
+  },
+  {
+   "at": 2.23,
+   "bg": "dark",
+   "items": [
+    {
+     "type": "write",
+     "w": [
+      4,
+      5
+     ],
+     "y": 300,
+     "size": 110
+    },
+    {
+     "type": "oval",
+     "who": "bapak",
+     "x": 540,
+     "y": 760,
+     "s": 1.1
+    },
+    {
+     "type": "branch",
+     "at": 2.9,
+     "to_": [
+      540,
+      1290
+     ],
+     "from": [
+      540,
+      1050
+     ]
+    },
+    {
+     "type": "write",
+     "w": [
+      6,
+      6
+     ],
+     "y": 1440,
+     "hand": "apple",
+     "size": 170,
+     "c": "gold"
+    }
+   ],
+   "in": "turn"
+  },
+  {
+   "at": 3.99,
+   "bg": "leaf",
+   "items": [
+    {
+     "type": "write",
+     "w": [
+      7,
+      8
+     ],
+     "y": 420,
+     "size": 130
+    },
+    {
+     "type": "write",
+     "w": [
+      9,
+      9
+     ],
+     "y": 680,
+     "hand": "apple",
+     "size": 220,
+     "c": "rust",
+     "under": 1
+    },
+    {
+     "type": "art",
+     "at": 5.08,
+     "kind": "key",
+     "y": 1150,
+     "s": 1.5
+    }
+   ],
+   "in": "turn"
+  }
+ ],
+ "endcard": {
+  "at": 6.0,
+  "wordmark": "tachverse-wordmark.svg"
+ }
+}

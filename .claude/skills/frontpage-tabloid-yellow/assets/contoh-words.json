@@ -1,0 +1,61 @@
+{
+ "duration": 6.42,
+ "text": "harga rumah naik lagi   gaji tetap sama   catat dulu sebelum belanja",
+ "words": [
+  {
+   "w": "harga",
+   "s": 0.3,
+   "e": 0.64
+  },
+  {
+   "w": "rumah",
+   "s": 0.72,
+   "e": 1.06
+  },
+  {
+   "w": "naik",
+   "s": 1.14,
+   "e": 1.48
+  },
+  {
+   "w": "lagi",
+   "s": 1.56,
+   "e": 1.9
+  },
+  {
+   "w": "gaji",
+   "s": 2.48,
+   "e": 2.82
+  },
+  {
+   "w": "tetap",
+   "s": 2.9,
+   "e": 3.24
+  },
+  {
+   "w": "sama",
+   "s": 3.32,
+   "e": 3.66
+  },
+  {
+   "w": "catat",
+   "s": 4.24,
+   "e": 4.58
+  },
+  {
+   "w": "dulu",
+   "s": 4.66,
+   "e": 5.0
+  },
+  {
+   "w": "sebelum",
+   "s": 5.08,
+   "e": 5.42
+  },
+  {
+   "w": "belanja",
+   "s": 5.5,
+   "e": 5.84
+  }
+ ]
+}

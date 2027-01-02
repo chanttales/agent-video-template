@@ -1,0 +1,110 @@
+{
+ "fps": 30,
+ "duration": 8.82,
+ "logo": "tachverse-logo.svg",
+ "masthead": {
+  "name": "Kabar Tachverse",
+  "left": "EDISI CONTOH",
+  "right": "SATU HALAMAN"
+ },
+ "scenes": [
+  {
+   "at": 0,
+   "bg": "front",
+   "items": [
+    {
+     "type": "head",
+     "w": [
+      0,
+      1
+     ],
+     "rows": [
+      "HARGA RUMAH"
+     ],
+     "y": 560
+    },
+    {
+     "type": "head",
+     "w": [
+      2,
+      3
+     ],
+     "rows": [
+      "NAIK LAGI"
+     ],
+     "y": 860,
+     "c": "#d8171f"
+    },
+    {
+     "type": "art",
+     "at": 0.3,
+     "kind": "house",
+     "y": 1430
+    }
+   ]
+  },
+  {
+   "at": 2.23,
+   "bg": "yellow",
+   "items": [
+    {
+     "type": "strip",
+     "w": [
+      4,
+      5
+     ],
+     "y": 300,
+     "size": 80
+    },
+    {
+     "type": "burst",
+     "at": 3.27,
+     "t": "SAMA",
+     "size": 340,
+     "r": 440,
+     "y": 960
+    }
+   ],
+   "in": "spin"
+  },
+  {
+   "at": 3.99,
+   "bg": "black",
+   "items": [
+    {
+     "type": "head",
+     "w": [
+      7,
+      8
+     ],
+     "rows": [
+      "CATAT DULU"
+     ],
+     "y": 560,
+     "c": "#ffd21a"
+    },
+    {
+     "type": "strip",
+     "w": [
+      9,
+      10
+     ],
+     "y": 740,
+     "size": 78
+    },
+    {
+     "type": "art",
+     "at": 5.08,
+     "kind": "shop",
+     "y": 1250,
+     "s": 1.5
+    }
+   ],
+   "in": "rip"
+  }
+ ],
+ "endcard": {
+  "at": 6.42,
+  "wordmark": "tachverse-wordmark.svg"
+ }
+}

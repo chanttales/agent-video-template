@@ -1,0 +1,61 @@
+{
+ "duration": 6.42,
+ "text": "bisnis itu seperti sepak bola   jaga pertahanan dulu   baru cari gol",
+ "words": [
+  {
+   "w": "bisnis",
+   "s": 0.3,
+   "e": 0.64
+  },
+  {
+   "w": "itu",
+   "s": 0.72,
+   "e": 1.06
+  },
+  {
+   "w": "seperti",
+   "s": 1.14,
+   "e": 1.48
+  },
+  {
+   "w": "sepak",
+   "s": 1.56,
+   "e": 1.9
+  },
+  {
+   "w": "bola",
+   "s": 1.98,
+   "e": 2.32
+  },
+  {
+   "w": "jaga",
+   "s": 2.9,
+   "e": 3.24
+  },
+  {
+   "w": "pertahanan",
+   "s": 3.32,
+   "e": 3.66
+  },
+  {
+   "w": "dulu",
+   "s": 3.74,
+   "e": 4.08
+  },
+  {
+   "w": "baru",
+   "s": 4.66,
+   "e": 5.0
+  },
+  {
+   "w": "cari",
+   "s": 5.08,
+   "e": 5.42
+  },
+  {
+   "w": "gol",
+   "s": 5.5,
+   "e": 5.84
+  }
+ ]
+}

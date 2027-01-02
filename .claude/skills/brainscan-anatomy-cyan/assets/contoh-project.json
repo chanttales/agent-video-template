@@ -1,0 +1,120 @@
+{
+ "fps": 30,
+ "duration": 10.08,
+ "logo": "tachverse-logo.svg",
+ "hud": {
+  "left": "PEMINDAIAN"
+ },
+ "scenes": [
+  {
+   "at": 0,
+   "bg": "scan",
+   "hud": "CONTOH 01",
+   "items": [
+    {
+     "type": "organ",
+     "at": 0.1,
+     "src": "skill:otak.webp",
+     "width": 900,
+     "y": 1010
+    },
+    {
+     "type": "sub",
+     "w": [
+      0,
+      3
+     ],
+     "y": 300
+    },
+    {
+     "type": "word",
+     "w": [
+      4,
+      4
+     ],
+     "y": 540,
+     "size": 240,
+     "c": "cyan"
+    }
+   ]
+  },
+  {
+   "at": 2.65,
+   "bg": "scan",
+   "hud": "CONTOH 02",
+   "items": [
+    {
+     "type": "organ",
+     "src": "skill:dada.webp",
+     "width": 820,
+     "y": 1060,
+     "beat": 1
+    },
+    {
+     "type": "sub",
+     "w": [
+      5,
+      7
+     ],
+     "y": 300
+    },
+    {
+     "type": "word",
+     "w": [
+      8,
+      8
+     ],
+     "y": 500,
+     "size": 200
+    }
+   ],
+   "in": "sweep"
+  },
+  {
+   "at": 4.83,
+   "bg": "scan",
+   "hud": "CONTOH 03",
+   "items": [
+    {
+     "type": "sub",
+     "w": [
+      9,
+      10
+     ],
+     "y": 300
+    },
+    {
+     "type": "word",
+     "w": [
+      11,
+      11
+     ],
+     "y": 560,
+     "size": 300,
+     "c": "cyan"
+    },
+    {
+     "type": "doc",
+     "at": 5.92,
+     "x": 540,
+     "y": 960,
+     "kind": "buku",
+     "label": "Buku"
+    },
+    {
+     "type": "sub",
+     "w": [
+      12,
+      13
+     ],
+     "y": 1400
+    }
+   ],
+   "in": "tune"
+  }
+ ],
+ "endcard": {
+  "at": 7.68,
+  "wordmark": "tachverse-wordmark.svg"
+ }
+}

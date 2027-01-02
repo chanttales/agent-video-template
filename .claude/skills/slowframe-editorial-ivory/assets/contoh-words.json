@@ -1,0 +1,66 @@
+{
+ "duration": 6.84,
+ "text": "waktu tidak bisa dibeli kembali   pelan pelan saja   nikmati sore bersama keluarga",
+ "words": [
+  {
+   "w": "waktu",
+   "s": 0.3,
+   "e": 0.64
+  },
+  {
+   "w": "tidak",
+   "s": 0.72,
+   "e": 1.06
+  },
+  {
+   "w": "bisa",
+   "s": 1.14,
+   "e": 1.48
+  },
+  {
+   "w": "dibeli",
+   "s": 1.56,
+   "e": 1.9
+  },
+  {
+   "w": "kembali",
+   "s": 1.98,
+   "e": 2.32
+  },
+  {
+   "w": "pelan",
+   "s": 2.9,
+   "e": 3.24
+  },
+  {
+   "w": "pelan",
+   "s": 3.32,
+   "e": 3.66
+  },
+  {
+   "w": "saja",
+   "s": 3.74,
+   "e": 4.08
+  },
+  {
+   "w": "nikmati",
+   "s": 4.66,
+   "e": 5.0
+  },
+  {
+   "w": "sore",
+   "s": 5.08,
+   "e": 5.42
+  },
+  {
+   "w": "bersama",
+   "s": 5.5,
+   "e": 5.84
+  },
+  {
+   "w": "keluarga",
+   "s": 5.92,
+   "e": 6.26
+  }
+ ]
+}

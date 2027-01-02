@@ -1,0 +1,56 @@
+{
+ "duration": 6.0,
+ "text": "kakek mengajari ayah menabung   ayah mengajari saya   sekarang giliran kita",
+ "words": [
+  {
+   "w": "kakek",
+   "s": 0.3,
+   "e": 0.64
+  },
+  {
+   "w": "mengajari",
+   "s": 0.72,
+   "e": 1.06
+  },
+  {
+   "w": "ayah",
+   "s": 1.14,
+   "e": 1.48
+  },
+  {
+   "w": "menabung",
+   "s": 1.56,
+   "e": 1.9
+  },
+  {
+   "w": "ayah",
+   "s": 2.48,
+   "e": 2.82
+  },
+  {
+   "w": "mengajari",
+   "s": 2.9,
+   "e": 3.24
+  },
+  {
+   "w": "saya",
+   "s": 3.32,
+   "e": 3.66
+  },
+  {
+   "w": "sekarang",
+   "s": 4.24,
+   "e": 4.58
+  },
+  {
+   "w": "giliran",
+   "s": 4.66,
+   "e": 5.0
+  },
+  {
+   "w": "kita",
+   "s": 5.08,
+   "e": 5.42
+  }
+ ]
+}

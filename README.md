@@ -13,6 +13,11 @@ Kumpulan skill Claude Code yang mengubah klip orang bicara menjadi short video v
 | `pawnstage-studio-mono` | adegan 3D studio dengan Three.js, bidak catur, koin, pembicara di laptop, hitam putih merah | uang, ekonomi, mindset, metafora, rekaman lanskap |
 | `pawnstage-cinema-mono` | gaya yang sama dirender dengan Blender: pantulan dan cahaya lebih realistis, jauh lebih lama | sama, kalau waktu render tidak masalah |
 | `scrapcut-collage-lime` | kolase guntingan foto, kata kunci hijau limau di belakang kepala, panggung merah, plus video "mentah vs jadi" | opini, edukasi, sosial, ekonomi, bahan untuk calon klien |
+| `matchday-broadcast-navy` | siaran bola di TV: papan skor, kartu pemain, papan taktik, biru tua | bisnis, strategi, persaingan, mental bertahan |
+| `brainscan-anatomy-cyan` | layar pemindai medis: ukiran otak dan jantung menyala, garis detak, sian | kesehatan, belajar, pola pikir, sains |
+| `heirloom-album-sepia` | album foto keluarga tua: foto bergerak, tulisan tangan, silsilah | cerita pribadi, keluarga, sejarah, nostalgia |
+| `frontpage-tabloid-yellow` | koran kuning: judul raksasa, guntingan pembicara, cap merah, sobekan kertas | peringatan, kritik, utang, fakta mengejutkan |
+| `slowframe-editorial-ivory` | esai sinematik: gambar suasana dalam bingkai gading, huruf tebal bertemu miring | renungan, waktu, hidup, kutipan, merek premium |
 
 ## Pakai
 
@@ -41,7 +46,7 @@ ffmpeg -y -f lavfi -i anoisesrc=a=0.0001:d=7 -f lavfi -i color=black:s=108x192:d
 node $K/scripts/render.mjs kerja kerja/hening.mp4 kerja/hasil.mp4
 ```
 
-Untuk `plotline-charts-green`, `papertrail-receipts-blue`, `tinyworld-isometric-purple`, `pixelrun-arcade-orange`, dan `popwindow-desktop-pink`, tanpa memasang three.js atau B-roll (ganti nama di baris pertama):
+Untuk `plotline-charts-green`, `papertrail-receipts-blue`, `tinyworld-isometric-purple`, `pixelrun-arcade-orange`, `popwindow-desktop-pink`, `matchday-broadcast-navy`, `brainscan-anatomy-cyan`, `heirloom-album-sepia`, `frontpage-tabloid-yellow`, dan `slowframe-editorial-ivory`, tanpa memasang three.js atau B-roll (ganti nama di baris pertama):
 
 ```bash
 export NODE_PATH="$(npm root -g)" K=.claude/skills/plotline-charts-green
